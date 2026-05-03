@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGIS New York</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f4;
+            overflow: hidden;
+        }
+        
+        .app-container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 320px;
+            background: white;
+            padding: 20px;
+            box-sizing: border-box;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Summary Section */
+        .summary-total {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .total-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1d4ed8;
+        }
+
+        .total-label {
+            font-size: 12px;
+            color: #3b82f6;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .summary-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .card-number {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .card-label {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 4px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Filter Section */
+        .filter-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            background: #f8fafc;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-item:hover {
+            background: #f1f5f9;
+            border-color: #e2e8f0;
+        }
+
+        .filter-checkbox {
+            margin-right: 12px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: #3b82f6;
+        }
+
+        .filter-color {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            margin-right: 12px;
+            display: inline-block;
+        }
+
+        .filter-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #334155;
+            flex: 1;
+        }
+
+        .filter-count {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            background: #e2e8f0;
+            padding: 3px 8px;
+            border-radius: 12px;
+        }
+
+        /* Map Container */
+        .map-container {
+            flex: 1;
+            position: relative;
+        }
+        
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Customizing Popup Styles */
+        .leaflet-popup-content-wrapper {
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border: 1px solid #eaeaea;
+        }
+        
+        .leaflet-popup-content {
+            margin: 18px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #4a4a4a;
+        }
+        
+        .popup-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 4px;
+            display: inline-block;
+        }
+
+        .popup-category {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        /* Legend Control */
+        .info.legend {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            line-height: 1.5;
+            color: #334155;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .info.legend h4 {
+            margin: 0 0 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            display: inline-block;
+        }
+
+        /* Custom Marker styles */
+        .custom-div-icon {
+            background: none;
+            border: none;
+        }
+
+        .marker-pin {
+            width: 30px;
+            height: 30px;
+            border-radius: 50% 50% 50% 0;
+            background: #3b82f6;
+            position: absolute;
+            transform: rotate(-45deg);
+            left: 50%;
+            top: 50%;
+            margin: -15px 0 0 -15px;
+            box-shadow: -1px 1px 4px rgba(0,0,0,0.2);
+            border: 2px solid white;
+        }
+
+        .marker-icon {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            z-index: 1;
+        }
+
+        /* Tweak leaflet layer control */
+        .leaflet-control-layers-expanded {
+            border-radius: 10px !important;
+            padding: 10px !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="header">
+                <i class="fas fa-map-marked-alt text-blue-600"></i>
+                WebGIS New York
+            </div>
+
+            <!-- Ringkasan Data -->
+            <div class="section-title">
+                <i class="fas fa-chart-pie"></i> RINGKASAN DATA
+            </div>
+            
+            <div class="summary-total">
+                <div class="total-number" id="total-count">0</div>
+                <div class="total-label">Total Lokasi Ditampilkan</div>
+            </div>
+
+            <div class="summary-cards" id="summary-cards">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Layer Control (Custom UI synced with Map) -->
+            <div class="section-title">
+                <i class="fas fa-layer-group"></i> LAYER KATEGORI
+            </div>
+
+            <div class="filter-list" id="filter-list">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+
+        <!-- Map -->
+        <div class="map-container">
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <script>
+        // Category configuration with requested colors and icons
+        const categoryConfig = {
+            'University': { color: '#3b82f6', icon: 'fa-graduation-cap' },
+            'Hospital': { color: '#ef4444', icon: 'fa-hospital' },
+            'Supermarket': { color: '#10b981', icon: 'fa-shopping-cart' },
+            'Restaurant & Cafe': { color: '#22c55e', icon: 'fa-utensils' }, // Hijau
+            'School': { color: '#eab308', icon: 'fa-school' }, // Kuning
+            'Bus Stop / Transportasi': { color: '#2563eb', icon: 'fa-bus' }, // Biru
+            'Park (Taman)': { color: '#15803d', icon: 'fa-tree' }, // Hijau tua
+            'Police Station': { color: '#dc2626', icon: 'fa-shield-halved' }, // Merah
+            'Bank & ATM': { color: '#a855f7', icon: 'fa-building-columns' }, // Ungu
+            'Lainnya': { color: '#64748b', icon: 'fa-map-marker-alt' }
+        };
+
+        // State for data and layers
+        let categoryLayers = {}; // stores L.geoJSON instances mapping to categories
+        let categoryCounts = {};
+        let layerControl; // native leaflet layer control
+
+        // Initialize Map
+        const map = L.map('map', { zoomControl: false }).setView([40.7580, -73.9855], 12);
+        L.control.zoom({ position: 'topright' }).addTo(map);
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+        }).addTo(map);
+
+        // Custom Marker Icon Generator
+        function createCustomIcon(category) {
+            const config = categoryConfig[category] || categoryConfig['Lainnya'];
+            return L.divIcon({
+                className: 'custom-div-icon',
+                html: `
+                    <div class="marker-pin" style="background-color: ${config.color}"></div>
+                    <div class="marker-icon"><i class="fas ${config.icon}"></i></div>
+                `,
+                iconSize: [30, 42],
+                iconAnchor: [15, 42],
+                popupAnchor: [0, -35]
+            });
+        }
+
+        // Fetch data GeoJSON
+        fetch('data/data.geojson')
+            .then(response => {
+                if (!response.ok) throw new Error('Jaringan bermasalah atau file tidak ditemukan');
+                return response.json();
+            })
+            .then(data => {
+                const layerObjectForControl = {}; // For L.control.layers
+                
+                // First pass: identify unique categories and counts
+                data.features.forEach(feature => {
+                    const cat = feature.properties.category || 'Lainnya';
+                    categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
+                });
+
+                // Second pass: Create a distinct L.geoJSON layer for each category
+                Object.keys(categoryCounts).forEach(cat => {
+                    // Filter data for this category
+                    const catData = {
+                        ...data,
+                        features: data.features.filter(f => (f.properties.category || 'Lainnya') === cat)
+                    };
+
+                    // Create the L.geoJSON layer for this category
+                    const geojsonLayer = L.geoJSON(catData, {
+                        pointToLayer: function (feature, latlng) {
+                            return L.marker(latlng, { icon: createCustomIcon(cat) });
+                        },
+                        onEachFeature: function (feature, layer) {
+                            if (feature.properties) {
+                                const config = categoryConfig[cat] || categoryConfig['Lainnya'];
+                                const name = feature.properties.name || feature.properties.NAME || 'Lokasi';
+                                
+                                let popupContent = `
+                                    <div class="popup-category" style="background-color: ${config.color}">
+                                        <i class="fas ${config.icon}"></i> ${cat}
+                                    </div>
+                                    <div class="popup-title">${name}</div>
+                                    <div>${feature.properties.description || '-'}</div>
+                                `;
+                                layer.bindPopup(popupContent);
+                            }
+                        }
+                    });
+
+                    // Add to our dictionary
+                    categoryLayers[cat] = geojsonLayer;
+                    layerObjectForControl[cat] = geojsonLayer;
+
+                    // Add to map by default
+                    geojsonLayer.addTo(map);
+                });
+
+                // Render Sidebar UI and Layer Control
+                renderSidebarUI();
+                addLegend();
+
+                // Add Leaflet native Layer Control
+                layerControl = L.control.layers(null, layerObjectForControl, { 
+                    position: 'topright',
+                    collapsed: true
+                }).addTo(map);
+
+                // Sync the total counter when layers are added/removed via native control
+                map.on('overlayadd overlayremove', function() {
+                    updateTotalCount();
+                    syncSidebarCheckboxes();
+                });
+
+                updateTotalCount();
+            })
+            .catch(error => console.error('Gagal memuat GeoJSON:', error));
+
+        // Render Sidebar Summary and Layer Checkboxes
+        function renderSidebarUI() {
+            // Render Summary Cards
+            const summaryContainer = document.getElementById('summary-cards');
+            summaryContainer.innerHTML = '';
+            
+            Object.keys(categoryCounts).forEach(cat => {
+                const config = categoryConfig[cat] || categoryConfig['Lainnya'];
+                const card = document.createElement('div');
+                card.className = 'summary-card';
+                card.innerHTML = `
+                    <div class="card-number" style="color: ${config.color}">${categoryCounts[cat]}</div>
+                    <div class="card-label" title="${cat}">${cat}</div>
+                `;
+                summaryContainer.appendChild(card);
+            });
+
+            // Render Custom Layer List
+            const filterContainer = document.getElementById('filter-list');
+            filterContainer.innerHTML = '';
+
+            Object.keys(categoryCounts).forEach(cat => {
+                const config = categoryConfig[cat] || categoryConfig['Lainnya'];
+                
+                const item = document.createElement('label');
+                item.className = 'filter-item';
+                
+                // Initially all layers are added, so checked
+                item.innerHTML = `
+                    <input type="checkbox" class="filter-checkbox" value="${cat}" checked id="cb-${cat.replace(/\W/g, '')}">
+                    <div class="filter-color" style="background-color: ${config.color}"></div>
+                    <div class="filter-label">${cat}</div>
+                    <div class="filter-count">${categoryCounts[cat]}</div>
+                `;
+                
+                // Event listener to toggle specific layer
+                const checkbox = item.querySelector('.filter-checkbox');
+                checkbox.addEventListener('change', (e) => {
+                    const layer = categoryLayers[cat];
+                    if (e.target.checked) {
+                        map.addLayer(layer);
+                    } else {
+                        map.removeLayer(layer);
+                    }
+                    updateTotalCount();
+                });
+
+                filterContainer.appendChild(item);
+            });
+        }
+
+        // Sync Sidebar checkboxes if the user uses the native Leaflet Layer Control
+        function syncSidebarCheckboxes() {
+            Object.keys(categoryLayers).forEach(cat => {
+                const cbId = `cb-${cat.replace(/\W/g, '')}`;
+                const cb = document.getElementById(cbId);
+                if (cb) {
+                    cb.checked = map.hasLayer(categoryLayers[cat]);
+                }
+            });
+        }
+
+        // Update just the total count based on active layers
+        function updateTotalCount() {
+            let total = 0;
+            Object.keys(categoryLayers).forEach(cat => {
+                if (map.hasLayer(categoryLayers[cat])) {
+                    total += categoryCounts[cat];
+                }
+            });
+            document.getElementById('total-count').textContent = total;
+        }
+
+        // Add Legend Control
+        function addLegend() {
+            const legend = L.control({ position: 'bottomright' });
+
+            legend.onAdd = function () {
+                const div = L.DomUtil.create('div', 'info legend');
+                div.innerHTML = '<h4><i class="fas fa-list-ul"></i> Kategori Lokasi</h4>';
+                
+                Object.keys(categoryCounts).forEach(cat => {
+                    const config = categoryConfig[cat] || categoryConfig['Lainnya'];
+                    div.innerHTML += `
+                        <div class="legend-item">
+                            <span class="legend-color" style="background-color: ${config.color}"></span>
+                            ${cat}
+                        </div>
+                    `;
+                });
+                
+                return div;
+            };
+
+            legend.addTo(map);
+        }
+    </script>
+</body>
+</html>

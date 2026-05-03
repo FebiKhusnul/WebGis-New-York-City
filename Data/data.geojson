@@ -1,0 +1,221 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Columbia University",
+        "category": "University",
+        "description": "Private Ivy League research university in New York City."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9626, 40.8075]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "New York University",
+        "category": "University",
+        "description": "Private research university based in New York City."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9965, 40.7295]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "The Rockefeller University",
+        "category": "University",
+        "description": "Private university focused on biological and medical sciences."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9556, 40.7628]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mount Sinai Hospital",
+        "category": "Hospital",
+        "description": "One of the oldest and largest teaching hospitals in the US."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9530, 40.7895]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Lenox Hill Hospital",
+        "category": "Hospital",
+        "description": "A 652-bed acute care hospital in Manhattan."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9602, 40.7725]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bellevue Hospital",
+        "category": "Hospital",
+        "description": "The oldest public hospital in the United States."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9740, 40.7390]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Whole Foods Market",
+        "category": "Supermarket",
+        "description": "Supermarket chain known for organic products."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9935, 40.7242]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Trader Joe's",
+        "category": "Supermarket",
+        "description": "Neighborhood grocery store with unique items."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9877, 40.7335]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Morton Williams",
+        "category": "Supermarket",
+        "description": "Family-owned and operated food retailer."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9808, 40.7634]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Katz's Delicatessen",
+        "category": "Restaurant & Cafe",
+        "description": "Famous kosher-style delicatessen."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9874, 40.7222]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Joe's Pizza",
+        "category": "Restaurant & Cafe",
+        "description": "Iconic Greenwich Village slice joint."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-74.0027, 40.7305]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Stuyvesant High School",
+        "category": "School",
+        "description": "Specialized high school in New York City."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-74.0139, 40.7179]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bronx Science",
+        "category": "School",
+        "description": "Specialized high school known for STEM."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.8895, 40.8780]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Port Authority Bus Terminal",
+        "category": "Bus Stop / Transportasi",
+        "description": "Main gateway for interstate buses."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9903, 40.7566]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Central Park",
+        "category": "Park (Taman)",
+        "description": "Large urban park in Manhattan."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9654, 40.7829]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Washington Square Park",
+        "category": "Park (Taman)",
+        "description": "Famous park in Greenwich Village."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9973, 40.7308]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "NYPD 1st Precinct",
+        "category": "Police Station",
+        "description": "Police precinct covering lower Manhattan."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-74.0086, 40.7205]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Chase Bank - Times Square",
+        "category": "Bank & ATM",
+        "description": "Retail bank branch."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9851, 40.7589]
+      }
+    }
+  ]
+}
