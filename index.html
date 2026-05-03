@@ -390,7 +390,7 @@
         }
 
         // Fetch data GeoJSON
-        fetch('data/data.geojson')
+        fetch('Data/data.geojson')
             .then(response => {
                 if (!response.ok) throw new Error('Jaringan bermasalah atau file tidak ditemukan');
                 return response.json();
